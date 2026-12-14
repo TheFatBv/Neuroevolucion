@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440" style="background:#ffffff;font-family:Segoe UI,Arial,sans-serif;">
+<text x="380.0" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2937">Curvas Promedio de Convergencia (5 ejecuciones): GA vs. PSO</text>
+<line x1="78.0" y1="382.0" x2="728.0" y2="382.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="68.0" y="386.0" text-anchor="end" font-size="11" fill="#4b5563">0</text>
+<line x1="78.0" y1="316.8" x2="728.0" y2="316.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="68.0" y="320.8" text-anchor="end" font-size="11" fill="#4b5563">26470</text>
+<line x1="78.0" y1="251.6" x2="728.0" y2="251.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="68.0" y="255.6" text-anchor="end" font-size="11" fill="#4b5563">52941</text>
+<line x1="78.0" y1="186.4" x2="728.0" y2="186.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="68.0" y="190.4" text-anchor="end" font-size="11" fill="#4b5563">79411</text>
+<line x1="78.0" y1="121.2" x2="728.0" y2="121.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="68.0" y="125.2" text-anchor="end" font-size="11" fill="#4b5563">105882</text>
+<line x1="78.0" y1="56.0" x2="728.0" y2="56.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="68.0" y="60.0" text-anchor="end" font-size="11" fill="#4b5563">132352</text>
+<line x1="78.0" y1="56.0" x2="78.0" y2="382.0" stroke="#f3f4f6" stroke-width="1"/>
+<text x="78.0" y="400.0" text-anchor="middle" font-size="11" fill="#4b5563">30</text>
+<line x1="208.0" y1="56.0" x2="208.0" y2="382.0" stroke="#f3f4f6" stroke-width="1"/>
+<text x="208.0" y="400.0" text-anchor="middle" font-size="11" fill="#4b5563">204</text>
+<line x1="338.0" y1="56.0" x2="338.0" y2="382.0" stroke="#f3f4f6" stroke-width="1"/>
+<text x="338.0" y="400.0" text-anchor="middle" font-size="11" fill="#4b5563">378</text>
+<line x1="468.0" y1="56.0" x2="468.0" y2="382.0" stroke="#f3f4f6" stroke-width="1"/>
+<text x="468.0" y="400.0" text-anchor="middle" font-size="11" fill="#4b5563">552</text>
+<line x1="598.0" y1="56.0" x2="598.0" y2="382.0" stroke="#f3f4f6" stroke-width="1"/>
+<text x="598.0" y="400.0" text-anchor="middle" font-size="11" fill="#4b5563">726</text>
+<line x1="728.0" y1="56.0" x2="728.0" y2="382.0" stroke="#f3f4f6" stroke-width="1"/>
+<text x="728.0" y="400.0" text-anchor="middle" font-size="11" fill="#4b5563">900</text>
+<rect x="78.0" y="56.0" width="650.0" height="326.0" fill="none" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="403.0" y="426.0" text-anchor="middle" font-size="12" fill="#374151">Evaluaciones de la función objetivo</text>
+<text x="20" y="219.0" text-anchor="middle" font-size="12" fill="#374151" transform="rotate(-90 20 219.0)">Mejor aptitud histórica promedio</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.4" points="78.00,378.17 100.41,377.60 122.83,364.10 145.24,350.95 167.66,347.84 190.07,343.18 212.48,336.00 234.90,293.44 257.31,267.51 279.72,267.43 302.14,267.43 324.55,252.80 346.97,252.80 369.38,249.81 391.79,249.50 414.21,249.50 436.62,249.50 459.03,249.50 481.45,249.16 503.86,249.16 526.28,248.72 548.69,247.92 571.10,247.92 593.52,243.31 615.93,243.31 638.34,243.31 660.76,241.65 683.17,238.15 705.59,238.15 728.00,235.37"/>
+<polyline fill="none" stroke="#059669" stroke-width="2.4" points="78.00,318.82 100.41,303.05 122.83,277.69 145.24,276.51 167.66,251.79 190.07,251.79 212.48,237.31 234.90,232.90 257.31,192.11 279.72,192.11 302.14,152.02 324.55,152.02 346.97,131.59 369.38,123.59 391.79,123.59 414.21,123.59 436.62,118.55 459.03,118.55 481.45,111.49 503.86,79.86 526.28,79.86 548.69,79.86 571.10,79.86 593.52,79.86 615.93,79.86 638.34,79.86 660.76,79.86 683.17,79.86 705.59,79.86 728.00,79.86"/>
+<rect x="92.0" y="70.0" width="215" height="60" rx="6" fill="#ffffff" fill-opacity="0.92" stroke="#d1d5db"/>
+<line x1="104.0" y1="86.0" x2="126.0" y2="86.0" stroke="#2563eb" stroke-width="3"/>
+<text x="134.0" y="90.0" font-size="12" fill="#111827">GA (promedio)</text>
+<line x1="104.0" y1="108.0" x2="126.0" y2="108.0" stroke="#059669" stroke-width="3"/>
+<text x="134.0" y="112.0" font-size="12" fill="#111827">PSO (promedio)</text>
+</svg>

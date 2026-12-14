@@ -10,8 +10,11 @@ from .activations import get_activation
 
 
 def _dot(weights: Sequence[float], values: Sequence[float]) -> float:
-    """Compute scalar dot product without external dependencies."""
-    return sum(w * x for w, x in zip(weights, values))
+    """Compute scalar dot product without generator/zip overhead."""
+    total = 0.0
+    for i in range(len(weights)):
+        total += weights[i] * values[i]
+    return total
 
 
 class MLP:
@@ -127,12 +130,25 @@ class MLP:
                 f"Expected {self.input_size} inputs, got {len(inputs)}."
             )
 
-        hidden = [
-            self._hidden_fn(_dot(w_row, inputs) + bias)
-            for w_row, bias in zip(self._w1, self._b1)
-        ]
+        hidden_fn = self._hidden_fn
+        output_fn = self._output_fn
+        w1 = self._w1
+        b1 = self._b1
+
+        if self.input_size == 3:
+            x0, x1, x2 = inputs[0], inputs[1], inputs[2]
+            hidden = [
+                hidden_fn(row[0] * x0 + row[1] * x1 + row[2] * x2 + bias)
+                for row, bias in zip(w1, b1)
+            ]
+        else:
+            hidden = [
+                hidden_fn(_dot(row, inputs) + bias)
+                for row, bias in zip(w1, b1)
+            ]
+
         return [
-            self._output_fn(_dot(w_row, hidden) + bias)
+            output_fn(_dot(w_row, hidden) + bias)
             for w_row, bias in zip(self._w2, self._b2)
         ]
 
@@ -142,6 +158,32 @@ class MLP:
             raise ValueError(
                 f"predict_proba requires output_size=1, got {self.output_size}."
             )
+        if len(inputs) != self.input_size:
+            raise ValueError(
+                f"Expected {self.input_size} inputs, got {len(inputs)}."
+            )
+
+        hidden_fn = self._hidden_fn
+        w1 = self._w1
+        b1 = self._b1
+        w2_0 = self._w2[0]
+
+        if self.input_size == 3 and self.hidden_size == 4:
+            x0, x1, x2 = inputs[0], inputs[1], inputs[2]
+            r0, r1, r2, r3 = w1[0], w1[1], w1[2], w1[3]
+            h0 = hidden_fn(r0[0] * x0 + r0[1] * x1 + r0[2] * x2 + b1[0])
+            h1 = hidden_fn(r1[0] * x0 + r1[1] * x1 + r1[2] * x2 + b1[1])
+            h2 = hidden_fn(r2[0] * x0 + r2[1] * x1 + r2[2] * x2 + b1[2])
+            h3 = hidden_fn(r3[0] * x0 + r3[1] * x1 + r3[2] * x2 + b1[3])
+            z = (
+                w2_0[0] * h0
+                + w2_0[1] * h1
+                + w2_0[2] * h2
+                + w2_0[3] * h3
+                + self._b2[0]
+            )
+            return self._output_fn(z)
+
         return self.forward(inputs)[0]
 
     def predict_action(self, inputs: Sequence[float]) -> bool:

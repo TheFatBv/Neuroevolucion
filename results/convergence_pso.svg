@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440" style="background:#ffffff;font-family:Segoe UI,Arial,sans-serif;">
+<text x="380.0" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2937">Evolución de Aptitud — PSO (Mejor Ejecución)</text>
+<line x1="78.0" y1="382.0" x2="728.0" y2="382.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="68.0" y="386.0" text-anchor="end" font-size="11" fill="#4b5563">0</text>
+<line x1="78.0" y1="316.8" x2="728.0" y2="316.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="68.0" y="320.8" text-anchor="end" font-size="11" fill="#4b5563">26482</text>
+<line x1="78.0" y1="251.6" x2="728.0" y2="251.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="68.0" y="255.6" text-anchor="end" font-size="11" fill="#4b5563">52964</text>
+<line x1="78.0" y1="186.4" x2="728.0" y2="186.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="68.0" y="190.4" text-anchor="end" font-size="11" fill="#4b5563">79446</text>
+<line x1="78.0" y1="121.2" x2="728.0" y2="121.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="68.0" y="125.2" text-anchor="end" font-size="11" fill="#4b5563">105928</text>
+<line x1="78.0" y1="56.0" x2="728.0" y2="56.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="68.0" y="60.0" text-anchor="end" font-size="11" fill="#4b5563">132410</text>
+<line x1="78.0" y1="56.0" x2="78.0" y2="382.0" stroke="#f3f4f6" stroke-width="1"/>
+<text x="78.0" y="400.0" text-anchor="middle" font-size="11" fill="#4b5563">0</text>
+<line x1="208.0" y1="56.0" x2="208.0" y2="382.0" stroke="#f3f4f6" stroke-width="1"/>
+<text x="208.0" y="400.0" text-anchor="middle" font-size="11" fill="#4b5563">6</text>
+<line x1="338.0" y1="56.0" x2="338.0" y2="382.0" stroke="#f3f4f6" stroke-width="1"/>
+<text x="338.0" y="400.0" text-anchor="middle" font-size="11" fill="#4b5563">12</text>
+<line x1="468.0" y1="56.0" x2="468.0" y2="382.0" stroke="#f3f4f6" stroke-width="1"/>
+<text x="468.0" y="400.0" text-anchor="middle" font-size="11" fill="#4b5563">17</text>
+<line x1="598.0" y1="56.0" x2="598.0" y2="382.0" stroke="#f3f4f6" stroke-width="1"/>
+<text x="598.0" y="400.0" text-anchor="middle" font-size="11" fill="#4b5563">23</text>
+<line x1="728.0" y1="56.0" x2="728.0" y2="382.0" stroke="#f3f4f6" stroke-width="1"/>
+<text x="728.0" y="400.0" text-anchor="middle" font-size="11" fill="#4b5563">29</text>
+<rect x="78.0" y="56.0" width="650.0" height="326.0" fill="none" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="403.0" y="426.0" text-anchor="middle" font-size="12" fill="#374151">Iteración</text>
+<text x="20" y="219.0" text-anchor="middle" font-size="12" fill="#374151" transform="rotate(-90 20 219.0)">Aptitud f(θ)</text>
+<polyline fill="none" stroke="#059669" stroke-width="2.4" points="78.00,378.47 100.41,346.91 122.83,346.91 145.24,341.63 167.66,341.63 190.07,341.63 212.48,341.63 234.90,341.63 257.31,222.10 279.72,222.10 302.14,222.10 324.55,222.10 346.97,120.00 369.38,80.00 391.79,80.00 414.21,80.00 436.62,80.00 459.03,80.00 481.45,80.00 503.86,80.00 526.28,80.00 548.69,80.00 571.10,80.00 593.52,80.00 615.93,80.00 638.34,80.00 660.76,80.00 683.17,80.00 705.59,80.00 728.00,80.00"/>
+<polyline fill="none" stroke="#f59e0b" stroke-width="2.4" points="78.00,379.97 100.41,378.80 122.83,379.76 145.24,378.44 167.66,378.55 190.07,378.12 212.48,378.81 234.90,379.83 257.31,368.18 279.72,379.48 302.14,375.85 324.55,379.29 346.97,351.16 369.38,366.20 391.79,366.15 414.21,341.56 436.62,364.36 459.03,351.90 481.45,332.66 503.86,325.21 526.28,354.78 548.69,334.42 571.10,313.64 593.52,330.15 615.93,348.38 638.34,283.10 660.76,321.52 683.17,314.89 705.59,298.95 728.00,259.70"/>
+<rect x="92.0" y="70.0" width="215" height="60" rx="6" fill="#ffffff" fill-opacity="0.92" stroke="#d1d5db"/>
+<line x1="104.0" y1="86.0" x2="126.0" y2="86.0" stroke="#059669" stroke-width="3"/>
+<text x="134.0" y="90.0" font-size="12" fill="#111827">Mejor aptitud histórica</text>
+<line x1="104.0" y1="108.0" x2="126.0" y2="108.0" stroke="#f59e0b" stroke-width="3"/>
+<text x="134.0" y="112.0" font-size="12" fill="#111827">Aptitud promedio</text>
+</svg>

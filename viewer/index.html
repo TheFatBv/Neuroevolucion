@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neuroevolución — Visor T-Rex Runner (MLP + GA/PSO)</title>
+    <link rel="stylesheet" href="../t-rex-runner/index.css">
+    <style>
+        body.offline {
+            background: #f8fafc;
+            color: #0f172a;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            padding: 24px 16px 48px;
+            box-sizing: border-box;
+        }
+        .viewer-header {
+            max-width: 780px;
+            margin: 0 auto 12px;
+            text-align: center;
+        }
+        .viewer-header h1 {
+            margin: 0 0 6px;
+            font-size: 1.45rem;
+        }
+        .viewer-header p {
+            margin: 0;
+            color: #475569;
+            font-size: 0.92rem;
+        }
+        .offline .interstitial-wrapper {
+            padding-top: 28px;
+            min-height: 190px;
+            position: relative;
+        }
+        .offline .runner-container {
+            top: 20px;
+        }
+        .panel {
+            max-width: 780px;
+            margin: 18px auto 0;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px 18px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+        }
+        .controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .controls-row label {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #334155;
+        }
+        select, button, input[type="file"] {
+            font-size: 0.88rem;
+            padding: 6px 10px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #0f172a;
+        }
+        button {
+            cursor: pointer;
+            font-weight: 600;
+            background: #2563eb;
+            color: #ffffff;
+            border-color: #2563eb;
+        }
+        button.secondary {
+            background: #f1f5f9;
+            color: #1e293b;
+            border-color: #cbd5e1;
+        }
+        button:hover {
+            opacity: 0.92;
+        }
+        .telemetry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .metric-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 8px 10px;
+        }
+        .metric-label {
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #64748b;
+        }
+        .metric-value {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-top: 2px;
+            font-variant-numeric: tabular-nums;
+        }
+        .status-banner {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: #334155;
+            background: #f1f5f9;
+            border-radius: 6px;
+            padding: 8px 12px;
+        }
+        .badge-jump {
+            color: #059669;
+        }
+        .badge-run {
+            color: #475569;
+        }
+        .panel h2 {
+            margin: 0 0 10px;
+            font-size: 1.08rem;
+            color: #0f172a;
+        }
+        .results-tables {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.84rem;
+        }
+        .results-table th,
+        .results-table td {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 6px 8px;
+            text-align: right;
+        }
+        .results-table th:first-child,
+        .results-table td:first-child {
+            text-align: left;
+            color: #334155;
+        }
+        .results-table thead th {
+            background: #f8fafc;
+            color: #0f172a;
+            font-weight: 600;
+        }
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 14px;
+        }
+        .chart-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 8px;
+            background: #ffffff;
+        }
+        .chart-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+    </style>
+    <script src="../t-rex-runner/index.js"></script>
+    <script src="agent.js"></script>
+</head>
+
+<body id="t" class="offline">
+    <div class="viewer-header">
+        <h1>Neuroevolución — Agente MLP en T-Rex Runner</h1>
+        <p>Comparación visual antes y después del entrenamiento (GA y PSO) sin modificar <code>t-rex-runner/</code>.</p>
+    </div>
+
+    <div id="main-frame-error" class="interstitial-wrapper">
+        <div id="main-content">
+            <div class="icon icon-offline" alt=""></div>
+        </div>
+        <div id="offline-resources">
+            <img id="offline-resources-1x" src="../t-rex-runner/assets/default_100_percent/100-offline-sprite.png" alt="T-Rex sprites 1x">
+            <img id="offline-resources-2x" src="../t-rex-runner/assets/default_200_percent/200-offline-sprite.png" alt="T-Rex sprites 2x">
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="controls-row">
+            <label for="model-preset">Modelo:</label>
+            <select id="model-preset">
+                <option value="ga">Después — Mejor GA (results/best_ga_mlp.json)</option>
+                <option value="pso">Después — Mejor PSO (results/best_pso_mlp.json)</option>
+                <option value="random">Antes — RNA Aleatoria (sin entrenar)</option>
+            </select>
+
+            <button id="btn-start" type="button">Iniciar / Reiniciar</button>
+            <button id="btn-new-random" class="secondary" type="button">Nueva RNA aleatoria</button>
+
+            <label>
+                <input id="chk-autopilot" type="checkbox" checked>
+                Piloto automático (RNA)
+            </label>
+            <label>
+                <input id="chk-autorestart" type="checkbox">
+                Auto-reiniciar
+            </label>
+        </div>
+
+        <div class="controls-row">
+            <label for="file-model">Cargar JSON manual:</label>
+            <input id="file-model" type="file" accept=".json">
+        </div>
+
+        <div class="telemetry-grid">
+            <div class="metric-card">
+                <div class="metric-label">x1 (Distancia norm.)</div>
+                <div id="val-x1" class="metric-value">1.000</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">x2 (Altura norm.)</div>
+                <div id="val-x2" class="metric-value">0.000</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">x3 (Velocidad norm.)</div>
+                <div id="val-x3" class="metric-value">0.000</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Salida ŷ (Sigmoide)</div>
+                <div id="val-yhat" class="metric-value">0.000</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Acción</div>
+                <div id="val-action" class="metric-value badge-run">CORRER</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Marcador / Récord</div>
+                <div id="val-score" class="metric-value">0 / 0</div>
+            </div>
+        </div>
+
+        <div id="status-banner" class="status-banner">
+            Cargando modelo... Si abres este archivo con <code>file://</code>, sirve la raíz del repositorio con <code>python -m http.server</code> y entra a <code>/viewer/</code>, o carga un JSON manualmente.
+        </div>
+    </div>
+
+    <div class="panel" id="results-panel">
+        <h2>Resultados Experimentales (<code>results/</code>)</h2>
+        <div id="results-status" class="status-banner" style="margin-top:0;margin-bottom:12px;">
+            Cargando resumen experimental...
+        </div>
+        <div class="results-tables" id="results-tables" style="display:none;">
+            <div>
+                <table class="results-table" id="table-algorithms"></table>
+            </div>
+            <div>
+                <table class="results-table" id="table-before-after"></table>
+            </div>
+        </div>
+        <div class="charts-grid" id="charts-grid" style="display:none;">
+            <div class="chart-card">
+                <img src="../results/comparison_ga_vs_pso.svg" alt="Comparación GA vs PSO">
+            </div>
+            <div class="chart-card">
+                <img src="../results/before_after.svg" alt="Antes vs Después">
+            </div>
+            <div class="chart-card">
+                <img src="../results/convergence_ga.svg" alt="Convergencia GA">
+            </div>
+            <div class="chart-card">
+                <img src="../results/convergence_pso.svg" alt="Convergencia PSO">
+            </div>
+        </div>
+    </div>
+</body>
+</html>
